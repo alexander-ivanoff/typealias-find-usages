@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-package dev.gauss.typealiasusages
+package io.github.alexanderivanoff.typealiasusages
 
 import com.intellij.find.findUsages.AbstractFindUsagesDialog
 import com.intellij.find.findUsages.FindUsagesHandler

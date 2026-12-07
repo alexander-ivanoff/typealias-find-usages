@@ -1,4 +1,4 @@
-package dev.gauss.typealiasusages
+package io.github.alexanderivanoff.typealiasusages
 
 import com.intellij.find.findUsages.FindUsagesHandler
 import com.intellij.find.findUsages.FindUsagesHandlerFactory

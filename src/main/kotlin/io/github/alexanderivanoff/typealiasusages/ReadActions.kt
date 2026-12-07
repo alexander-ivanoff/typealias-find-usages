@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-package dev.gauss.typealiasusages
+package io.github.alexanderivanoff.typealiasusages
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.runReadAction

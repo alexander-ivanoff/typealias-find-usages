@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>dev.gauss.typealias-find-usages</id>
+    <id>io.github.alexander-ivanoff.typealias-find-usages</id>
     <name>Typealias Find Usages</name>
     <vendor url="https://github.com/alexander-ivanoff">Aleksandr Ivanov</vendor>
     <description><![CDATA[
@@ -29,6 +29,6 @@
         <findUsagesHandlerFactory
                 id="typealiasAwareFindUsages"
                 order="first"
-                implementation="dev.gauss.typealiasusages.TypeAliasAwareFindUsagesHandlerFactory"/>
+                implementation="io.github.alexanderivanoff.typealiasusages.TypeAliasAwareFindUsagesHandlerFactory"/>
     </extensions>
 </idea-plugin>

@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -6,7 +7,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
-group = "dev.gauss"
+group = "io.github.alexander-ivanoff"
 version = providers.gradleProperty("pluginVersion").get()
 
 repositories {
@@ -20,6 +21,7 @@ dependencies {
     intellijPlatform {
         local(providers.gradleProperty("localIdePath"))
         bundledPlugins("org.jetbrains.kotlin", "com.intellij.java")
+        pluginVerifier()
     }
 }
 
@@ -40,12 +42,26 @@ intellijPlatform {
     buildSearchableOptions = false
     instrumentCode = false
     pluginConfiguration {
-        id = "dev.gauss.typealias-find-usages"
+        id = "io.github.alexander-ivanoff.typealias-find-usages"
         name = "Typealias Find Usages"
         version = project.version.toString()
+        changeNotes = providers.fileContents(layout.projectDirectory.file("CHANGELOG.html")).asText
         ideaVersion {
-            sinceBuild = "243"
+            sinceBuild = providers.gradleProperty("pluginSinceBuild")
             untilBuild = provider { null }
+        }
+    }
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
+    }
+    pluginVerification {
+        ides {
+            providers.gradleProperty("verifyAndroidStudioVersions").get()
+                .split(",")
+                .map(String::trim)
+                .filter(String::isNotEmpty)
+                .forEach { create(IntelliJPlatformType.AndroidStudio, it) }
+            local(file(providers.gradleProperty("localIdePath").get()))
         }
     }
 }

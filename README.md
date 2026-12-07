@@ -49,6 +49,25 @@ Then build:
 
 The plugin archive is written to `build/distributions/`.
 
+## Publish
+
+The first version is uploaded manually at [plugins.jetbrains.com](https://plugins.jetbrains.com). Later versions are published from Gradle with a token from **My Tokens** in the Marketplace profile:
+
+```bash
+PUBLISH_TOKEN=<token> ./gradlew publishPlugin
+```
+
+Release notes shown on the Marketplace page come from `CHANGELOG.html`.
+
+## Verify compatibility
+
+`verifyPlugin` runs the IntelliJ Plugin Verifier against the Android Studio versions in `verifyAndroidStudioVersions` and the local IDE from `localIdePath`. Each downloaded IDE takes about 3 GB of disk space.
+
+```bash
+./gradlew verifyPlugin
+./gradlew verifyPlugin -PverifyAndroidStudioVersions=   # local IDE only
+```
+
 ## How it works
 
 - `TypeAliasAwareFindUsagesHandlerFactory` is registered first among Find Usages handler factories. It returns `null` for highlight requests and wraps the standard Kotlin or Java handler otherwise.
