@@ -1,0 +1,34 @@
+<idea-plugin>
+    <id>dev.gauss.typealias-find-usages</id>
+    <name>Typealias Find Usages</name>
+    <vendor>gauss</vendor>
+    <description><![CDATA[
+        <p>Extends <b>Find Usages</b> (Alt+F7) for Kotlin classes, Java classes and Kotlin typealiases.</p>
+        <p>Invoked on a typealias, it resolves the root target class first, following alias chains
+        such as <code>Alias2 -&gt; Alias1 -&gt; TargetClass</code>. Invoked on a class, the class itself is the target.</p>
+        <p>Usages of the target class are shown together with every typealias in the project that refers to it:</p>
+        <ul>
+            <li>directly: <code>typealias A = Target</code></li>
+            <li>transitively: <code>typealias B = A</code></li>
+            <li>inside generic arguments: <code>typealias L = List&lt;Target&gt;</code></li>
+            <li>through an import alias: <code>import x.Target as T</code> with <code>typealias A = T</code></li>
+        </ul>
+        <p>The target class can come from the project, the SDK or a library; typealiases are searched in the project.
+        Highlighting of usages in the current file is left unchanged. Supports K1 and K2 Kotlin modes.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>org.jetbrains.kotlin</depends>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK2="true"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <findUsagesHandlerFactory
+                id="typealiasAwareFindUsages"
+                order="first"
+                implementation="dev.gauss.typealiasusages.TypeAliasAwareFindUsagesHandlerFactory"/>
+    </extensions>
+</idea-plugin>

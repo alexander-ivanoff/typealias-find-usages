@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect x="2" y="4" width="16" height="12" rx="3" fill="none" stroke="#7F52FF" stroke-width="2"/>
+  <text x="10" y="13.5" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#7F52FF" text-anchor="middle">T</text>
+  <path d="M10 16 V24 H16" fill="none" stroke="#7F52FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 21 L17 24 L14 27" fill="none" stroke="#7F52FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="26" cy="22" r="8" fill="none" stroke="#3574F0" stroke-width="3"/>
+  <path d="M31.8 27.8 L37 33" stroke="#3574F0" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
