@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>dev.gauss.typealias-find-usages</id>
     <name>Typealias Find Usages</name>
-    <vendor>gauss</vendor>
+    <vendor url="https://github.com/alexander-ivanoff">Aleksandr Ivanov</vendor>
     <description><![CDATA[
         <p>Extends <b>Find Usages</b> (Alt+F7) for Kotlin classes, Java classes and Kotlin typealiases.</p>
         <p>Invoked on a typealias, it resolves the root target class first, following alias chains
