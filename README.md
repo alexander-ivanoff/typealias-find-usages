@@ -21,7 +21,7 @@ The target class can come from the project, the SDK or a library. Typealiases ar
 
 ## Compatibility
 
-- Android Studio Ladybug (2024.2.2, build 243) and newer, IntelliJ IDEA 2024.3 and newer
+- Android Studio Meerkat (2024.3.1, build 243) and newer, IntelliJ IDEA 2024.3 and newer
 - Kotlin plugin in K1 and K2 mode
 - Requires the bundled Kotlin and Java plugins
 
